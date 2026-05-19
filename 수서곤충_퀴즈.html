@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수서곤충 퀴즈 | 숲해설사 시험 대비</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a2e1c;
+  --ink2: #2d4a30;
+  --paper: #f2ede3;
+  --paper2: #e8e0cc;
+  --moss: #3d6b42;
+  --moss2: #5a9460;
+  --leaf: #7dbf82;
+  --water: #2b5f7a;
+  --water2: #3d8aad;
+  --sky: #a8d4e8;
+  --mud: #8b6b3d;
+  --amber: #c8862a;
+  --red: #c0392b;
+  --cream: #faf6ec;
+  --shadow: rgba(26,46,28,0.15);
+}
+
+html { font-size: 16px; }
+
+body {
+  background: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233d6b42' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  min-height: 100vh;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 상단 자연 장식 바 */
+.nature-bar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--water) 0%, var(--moss) 30%, var(--leaf) 55%, var(--moss2) 75%, var(--water2) 100%);
+  position: relative;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 5rem;
+}
+
+/* ── 헤더 ── */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  animation: rise 0.7s ease both;
+}
+
+.header-deco {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.deco-line {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--moss));
+}
+.deco-line.r { background: linear-gradient(90deg, var(--moss), transparent); }
+
+.deco-icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 4px var(--shadow));
+}
+
+.header h1 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.header-sub {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--moss);
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+
+/* ── 진행 ── */
+.progress-section {
+  margin-bottom: 1.8rem;
+  animation: rise 0.7s 0.1s ease both;
+}
+
+.prog-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink2);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.prog-track {
+  height: 8px;
+  background: var(--paper2);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(61,107,66,0.2);
+}
+
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--water), var(--moss), var(--leaf));
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── 점수 ── */
+.score-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  animation: rise 0.7s 0.15s ease both;
+}
+
+.score-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1.5px solid;
+}
+
+.chip-total { border-color: var(--ink2); color: var(--ink2); background: rgba(45,74,48,0.06); }
+.chip-ok    { border-color: var(--moss); color: var(--moss); background: rgba(61,107,66,0.07); }
+.chip-ng    { border-color: var(--red);  color: var(--red);  background: rgba(192,57,43,0.06); }
+
+/* ── 메인 카드 ── */
+.quiz-card {
+  background: var(--cream);
+  border-radius: 4px;
+  border: 1px solid rgba(61,107,66,0.2);
+  box-shadow:
+    4px 4px 0 rgba(61,107,66,0.12),
+    0 8px 32px rgba(26,46,28,0.1);
+  overflow: hidden;
+  animation: cardSlide 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  position: relative;
+}
+
+/* 카드 왼쪽 컬러 바 */
+.quiz-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--water), var(--moss), var(--leaf));
+}
+
+.card-head {
+  padding: 1.2rem 1.4rem 0 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--water);
+  background: rgba(43,95,122,0.08);
+  border: 1px solid rgba(43,95,122,0.2);
+  padding: 0.2rem 0.7rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.card-badges {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.num-badge {
+  font-size: 0.7rem;
+  color: var(--mud);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.type-badge {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.type-obj { background: rgba(43,95,122,0.12); color: var(--water); border: 1px solid rgba(43,95,122,0.25); }
+.type-sub { background: rgba(200,134,42,0.12); color: var(--amber); border: 1px solid rgba(200,134,42,0.3); }
+
+/* 힌트 */
+.hint-area {
+  padding: 0.6rem 1.4rem 0 1.6rem;
+}
+
+.hint-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 1px dashed rgba(139,107,61,0.35);
+  border-radius: 2px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.73rem;
+  color: var(--mud);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+}
+
+.hint-toggle:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(200,134,42,0.06);
+}
+
+.hint-content {
+  display: none;
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(200,134,42,0.07);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 2px 2px 0;
+  font-size: 0.82rem;
+  color: var(--mud);
+  line-height: 1.7;
+  animation: fadeIn 0.25s ease;
+}
+
+.hint-content.open { display: block; }
+
+/* 문제 본문 */
+.question-body {
+  padding: 1.2rem 1.4rem 1.4rem 1.6rem;
+}
+
+.question-text {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.12rem;
+  line-height: 1.85;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+}
+
+/* ── 객관식 보기 ── */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid rgba(61,107,66,0.18);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-align: left;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--moss);
+  background: rgba(61,107,66,0.06);
+  transform: translateX(3px);
+}
+
+.opt:disabled { cursor: default; }
+
+.opt-mark {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(61,107,66,0.3);
+  background: var(--paper2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--moss);
+  transition: all 0.18s;
+}
+
+.opt:hover:not(:disabled) .opt-mark {
+  background: var(--moss);
+  color: white;
+  border-color: var(--moss);
+}
+
+.opt.correct {
+  border-color: var(--moss);
+  background: rgba(61,107,66,0.08);
+}
+.opt.correct .opt-mark {
+  background: var(--moss);
+  color: white;
+  border-color: var(--moss);
+}
+
+.opt.wrong {
+  border-color: var(--red);
+  background: rgba(192,57,43,0.07);
+}
+.opt.wrong .opt-mark {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+.opt.dim { opacity: 0.38; }
+
+/* ── 주관식 ── */
+.subj-inp {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid rgba(61,107,66,0.25);
+  border-radius: 3px;
+  background: var(--paper);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+  outline: none;
+  transition: all 0.18s;
+}
+
+.subj-inp:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgba(61,107,66,0.1); }
+.subj-inp:disabled { opacity: 0.65; }
+
+.subj-btn {
+  margin-top: 0.65rem;
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--moss);
+  border: none;
+  border-radius: 3px;
+  color: white;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.18s;
+}
+
+.subj-btn:hover { background: var(--moss2); }
+.subj-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ── 해설 ── */
+.explanation {
+  margin-top: 0;
+  padding: 1.1rem 1.4rem 1.1rem 1.6rem;
+  background: rgba(43,95,122,0.05);
+  border-top: 1px dashed rgba(43,95,122,0.2);
+  animation: fadeIn 0.35s ease both;
+}
+
+.exp-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.result-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.7rem;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+
+.tag-ok { background: rgba(61,107,66,0.15); color: var(--moss); border: 1px solid rgba(61,107,66,0.3); }
+.tag-ng { background: rgba(192,57,43,0.12); color: var(--red); border: 1px solid rgba(192,57,43,0.25); }
+
+.ans-show {
+  font-size: 0.78rem;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.exp-text {
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: var(--ink2);
+}
+
+.exp-text strong { color: var(--moss); }
+
+/* ── 다음 버튼 ── */
+.next-btn {
+  margin-top: 1.2rem;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--ink), var(--ink2));
+  border: none;
+  border-radius: 3px;
+  color: var(--cream);
+  font-family: 'Gowun Batang', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+  box-shadow: 3px 3px 0 rgba(26,46,28,0.2);
+  animation: fadeIn 0.35s 0.1s ease both;
+}
+
+.next-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(26,46,28,0.25);
+}
+
+/* ── 결과 화면 ── */
+.result-card {
+  background: var(--cream);
+  border-radius: 4px;
+  border: 1px solid rgba(61,107,66,0.2);
+  box-shadow: 4px 4px 0 rgba(61,107,66,0.12), 0 8px 32px rgba(26,46,28,0.1);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  animation: cardSlide 0.5s cubic-bezier(0.34,1.4,0.64,1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--water), var(--moss), var(--leaf));
+}
+
+.result-deco { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+
+.result-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.7rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.result-score {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: var(--moss);
+  line-height: 1;
+  display: block;
+  margin: 0.8rem 0 0.3rem;
+  font-family: 'Gowun Batang', serif;
+}
+
+.result-count {
+  font-size: 0.85rem;
+  color: var(--ink2);
+  margin-bottom: 1rem;
+}
+
+.grade-wrap {
+  display: inline-block;
+  margin: 0.5rem auto 1.2rem;
+  padding: 0.5rem 2rem;
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border: 2px solid;
+  font-family: 'Gowun Batang', serif;
+}
+
+.gr-s  { border-color: var(--amber); color: var(--amber); background: rgba(200,134,42,0.1); }
+.gr-a  { border-color: var(--moss);  color: var(--moss);  background: rgba(61,107,66,0.08); }
+.gr-b  { border-color: var(--water); color: var(--water); background: rgba(43,95,122,0.08); }
+.gr-c  { border-color: var(--mud);   color: var(--mud);   background: rgba(139,107,61,0.08); }
+.gr-d  { border-color: var(--red);   color: var(--red);   background: rgba(192,57,43,0.06); }
+
+.result-comment {
+  font-size: 0.88rem;
+  color: var(--ink2);
+  line-height: 1.9;
+  max-width: 380px;
+  margin: 0 auto 1.8rem;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  max-width: 360px;
+  margin: 0 auto 1.8rem;
+}
+
+.rg-item {
+  padding: 0.7rem 0.4rem;
+  background: var(--paper);
+  border: 1px solid rgba(61,107,66,0.15);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.rg-label { font-size: 0.65rem; color: var(--mud); margin-bottom: 0.2rem; }
+.rg-val   { font-size: 1.3rem; font-weight: 700; font-family: 'Gowun Batang', serif; }
+.rv-ok { color: var(--moss); }
+.rv-ng { color: var(--red); }
+.rv-tl { color: var(--water); }
+.rv-sb { color: var(--amber); }
+
+.restart-btn {
+  padding: 0.9rem 2.5rem;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: 'Gowun Batang', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+  box-shadow: 3px 3px 0 rgba(26,46,28,0.15);
+}
+
+.restart-btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 rgba(26,46,28,0.2);
+}
+
+/* 하단 물결 장식 */
+.footer-wave {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 1.2rem;
+  opacity: 0.3;
+  letter-spacing: 0.3em;
+}
+
+/* 애니메이션 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardSlide {
+  from { opacity: 0; transform: scale(0.95) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 500px) {
+  .header h1 { font-size: 1.7rem; }
+  .quiz-card { }
+  .question-body { padding: 1rem 1.2rem 1.2rem 1.4rem; }
+  .question-text { font-size: 1rem; }
+  .result-grid { grid-template-columns: repeat(2, 1fr); }
+  .result-score { font-size: 3.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="nature-bar"></div>
+
+<div class="page">
+  <div class="header">
+    <div class="header-deco">
+      <div class="deco-line"></div>
+      <span class="deco-icon">🪲</span>
+      <span class="deco-icon">💧</span>
+      <span class="deco-icon">🦟</span>
+      <div class="deco-line r"></div>
+    </div>
+    <h1>수서곤충 퀴즈</h1>
+    <p class="header-sub">숲해설사 자격시험 대비 · 수서생태 파트</p>
+  </div>
+
+  <div class="progress-section">
+    <div class="prog-header">
+      <span id="progText">문제 1 / 25</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="progFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="score-row">
+    <div class="score-chip chip-total">전체&nbsp;<strong id="tc">0</strong>/25</div>
+    <div class="score-chip chip-ok">✓ 정답&nbsp;<strong id="oc">0</strong></div>
+    <div class="score-chip chip-ng">✗ 오답&nbsp;<strong id="nc">0</strong></div>
+  </div>
+
+  <div id="area"></div>
+
+  <div class="footer-wave">🌿 〰 🌿 〰 🌿</div>
+</div>
+
+<script>
+const Q = [
+  { type:'obj', tag:'💧 저서성 대형무척추동물', num:'1번',
+    q:'「저서성 대형무척추동물」에 대한 설명으로 올바르지 않은 것은?',
+    opts:['물 바닥(저서)에 서식하는 생물들을 의미한다.','맨눈으로 볼 수 있는 크기의 척추가 없는 동물군이다.','환경 변화에 민감하여 수질 평가의 생물지표로 활용된다.','계곡에 서식하는 개구리, 도롱뇽, 물고기 등이 이 범주에 속한다.'],
+    answer:3, hint:'이 동물군의 핵심 명칭(무척추)과 정의를 다시 떠올려 보세요.',
+    exp:'개구리·도롱뇽·물고기는 모두 뼈가 있는 <strong>척추동물</strong>이므로 저서성 대형무척추동물 범주에 포함되지 않습니다. ①②③은 모두 정확한 정의입니다.' },
+
+  { type:'obj', tag:'🌊 담수생태계', num:'2번',
+    q:'「정수생태계」와 대표 수서생물의 연결이 바르게 짝지어진 것은?',
+    opts:['정수생태계(흐르는 물) — 하루살이, 강도래','정수생태계(흐르지 않는 물) — 잠자리, 수서노린재','정수생태계(흐르는 물) — 날도래, 강도래','정수생태계(흐르지 않는 물) — 하루살이, 강도래'],
+    answer:1, hint:"'정수(靜水)'의 고요할 정(靜) 자를 생각하며 흐름 여부와 생물을 매칭해 보세요.",
+    exp:'<strong>정수생태계</strong>는 못·늪·호수 등 흐르지 않는 물이며 잠자리·수서노린재가 대표 서식자입니다. 흐르는 물(하천·계곡)은 <strong>유수생태계</strong>이며 하루살이·강도래·날도래가 삽니다.' },
+
+  { type:'obj', tag:'🦗 적응군 분류', num:'3번',
+    q:'분류군 전체가 수서생활을 하는 「1차 적응군」으로만 묶인 것은?',
+    opts:['하루살이목, 잠자리목, 강도래목, 날도래목','노린재목, 딱정벌레목, 파리목, 풀잠자리목','하루살이목, 잠자리목, 딱정벌레목, 파리목','강도래목, 날도래목, 노린재목, 풀잠자리목'],
+    answer:0, hint:'물속 생활에 전적으로 적응한 원시적인 수서곤충 그룹을 찾아보세요.',
+    exp:'<strong>하루살이·잠자리·강도래·날도래목</strong>은 분류군 전체가 수서생활을 하는 <strong>1차 적응군</strong>입니다. 노린재·딱정벌레·파리·풀잠자리목은 일부만 물에 사는 <strong>2차 적응군</strong>입니다.' },
+
+  { type:'obj', tag:'🐌 동물문 분류', num:'4번',
+    q:'동물문과 대표 종의 연결이 잘못된 것은?',
+    opts:['편형동물문 — 플라나리아','유선형동물문 — 연가시','연체동물문(복족강) — 다슬기, 물달팽이','환형동물문 — 옆새우, 가재'],
+    answer:3, hint:'옆새우와 가재는 단단한 껍질과 마디가 있는 다리를 가지고 있습니다.',
+    exp:'옆새우와 가재는 <strong>절지동물문 갑각류</strong>에 속합니다. <strong>환형동물문</strong>에는 실지렁이·거머리가 해당됩니다.' },
+
+  { type:'obj', tag:'🐛 하루살이목', num:'5번',
+    q:'하루살이목에 대한 설명 중 옳지 않은 것은?',
+    opts:['기관아가미로 호흡하며 주로 유수생태계에 서식한다.','번데기 과정을 거치는 완전변태 곤충이다.','무늬하루살이는 물가 모래톱에 굴을 파고 사는 원통형 몸을 가졌다.','납작하루살이류는 물살이 센 돌 밑에 살기 적합하도록 몸이 납작하다.'],
+    answer:1, hint:'하루살이는 성충 직전 단계인 「아성충」이라는 독특한 과정을 거칩니다.',
+    exp:'하루살이는 <strong>알→유충→아성충→성충</strong>의 과정으로, 번데기 단계가 없는 <strong>불완전변태</strong> 곤충입니다. 나머지는 모두 올바른 특징입니다.' },
+
+  { type:'obj', tag:'🎭 잠자리목 — 포식 기관', num:'6번',
+    q:'잠자리 유충이 먹이를 잡을 때 사용하는 기관으로, 아랫입술이 발달하여 만들어진 구조의 명칭은?',
+    opts:['숨관','포획가면','직장아가미','꼬리아가미'],
+    answer:1, hint:'얼굴에 가면을 쓰고 있다가 사냥할 때 앞으로 튀어나오는 모습을 연상해 보세요.',
+    exp:'잠자리 유충은 아랫입술이 변형된 <strong>포획가면</strong>을 앞으로 빠르게 뻗어 먹이를 사냥합니다.' },
+
+  { type:'obj', tag:'🐉 잠자리목 — 호흡', num:'7번',
+    q:'균시아목(실잠자리·물잠자리)과 불균시아목(잠자리)의 호흡 기관 차이로 바른 것은?',
+    opts:['균시아목: 직장아가미 / 불균시아목: 꼬리아가미','균시아목: 숨관 / 불균시아목: 기관아가미','균시아목: 꼬리아가미 / 불균시아목: 직장아가미','균시아목: 피부호흡 / 불균시아목: 폐호흡'],
+    answer:2, hint:'가느다란 실잠자리는 꼬리 쪽에 호흡 기관이 외부로 노출되어 있습니다.',
+    exp:'<strong>실잠자리류(균시아목)</strong>는 꼬리 끝 3개의 잎 모양 <strong>꼬리아가미</strong>, <strong>일반 잠자리류(불균시아목)</strong>는 항문 안쪽의 <strong>직장아가미</strong>를 사용합니다.' },
+
+  { type:'obj', tag:'🇰🇷 강도래목 — 고유종', num:'8번',
+    q:'강도래목 중 전 세계에서 우리나라에만 서식하는 고유종은?',
+    opts:['무늬강도래','한국강도래','녹색강도래','진강도래'],
+    answer:1, hint:'이름 자체에 우리나라 국호가 포함되어 있는 종을 찾아보세요.',
+    exp:'<strong>한국강도래</strong>는 이름 그대로 전 세계에서 우리나라에만 사는 <strong>고유종</strong>입니다. 무늬강도래(주황), 녹색강도래(소형녹색), 진강도래(대표지표종)도 함께 기억해 두세요.' },
+
+  { type:'obj', tag:'🏠 날도래목', num:'9번',
+    q:'날도래목에 대한 설명으로 가장 적절하지 않은 것은?',
+    opts:['나방과 비슷하게 생겼으나 날개에 비늘가루 대신 털이 있다.','쉴 때 날개를 배 위에 지붕 모양으로 접는다.','줄날도래는 집을 짓지 않고 자유생활을 하며 물까마귀의 주요 먹이가 된다.','이번 현장 수업 최다 출현 종은 긴발톱물날도래이다.'],
+    answer:3, hint:'현장에서 나뭇가지·나뭇잎으로 집을 만드는 날도래가 가장 많이 발견되었습니다.',
+    exp:'현장 최다 출현 종은 나뭇가지·나뭇잎으로 집을 짓는 <strong>띠무늬우묵날도래</strong>입니다. 긴발톱물날도래는 집 없이 생활하다 돌에 번데기방을 만듭니다.' },
+
+  { type:'obj', tag:'🔴 수서노린재목', num:'10번',
+    q:'수서 노린재목 중 1급수 지표종이면서 이번 현장에서 직접 채집된 곤충은?',
+    opts:['장구애비','등빨간소금쟁이','물자라','송장헤엄치게'],
+    answer:1, hint:'일반 소금쟁이와 달리 등 쪽에 강렬한 붉은색을 띠는 1급수 지표 곤충입니다.',
+    exp:'<strong>등빨간소금쟁이</strong>는 등이 빨간 1급수 지표종으로 현장에서 채집되었습니다. 물자라는 알을 등에 붙이는 부성애, 송장헤엄치게는 배를 위로 하고 헤엄치는 특징이 있습니다.' },
+
+  { type:'obj', tag:'🪲 물방개 vs 물땡땡이', num:'11번',
+    q:'물방개와 물땡땡이의 차이점 설명 중 틀린 것은?',
+    opts:['식성: 물방개는 성충도 육식, 물땡땡이는 성충이 되면 초식성으로 변한다.','헤엄: 물방개는 뒷다리를 함께 움직이고, 물땡땡이는 교대로 따로 움직인다.','더듬이: 물방개는 곤봉 모양, 물땡땡이는 구슬 모양으로 연결되어 있다.','호흡: 물방개는 배 끝에 공기방울, 물땡땡이는 몸 아랫면에 수막을 형성한다.'],
+    answer:2, hint:'더듬이의 형태가 서로 반대로 설명된 부분이 있습니다.',
+    exp:'설명이 반대입니다. <strong>물방개</strong>의 더듬이가 <strong>구슬 모양</strong>, <strong>물땡땡이</strong>의 더듬이가 끝이 굵은 <strong>곤봉 모양</strong>입니다. 식성·헤엄·호흡 비교는 정확합니다.' },
+
+  { type:'obj', tag:'🔬 딱정벌레목 — 현장 채집종', num:'12번',
+    q:'이번 현장 수업에서 채집된 계곡성 희귀 딱정벌레목 곤충의 명칭은?',
+    opts:['산수콩알물방개','꽃등에','메추리장구애비','꼬리치레날도래'],
+    answer:0, hint:'크기가 매우 작고 콩알을 닮은 이름을 가진 계곡성 물방개입니다.',
+    exp:'<strong>산수콩알물방개</strong>는 계곡성 희귀 물방개류로 이번 야외 현장에서 채집되었습니다. 꽃등에(파리목), 메추리장구애비(노린재목), 꼬리치레날도래(날도래목)입니다.' },
+
+  { type:'obj', tag:'🐍 풀잠자리목 — 뱀잠자리', num:'13번',
+    q:'뱀잠자리과 유충의 생태적 특징으로 옳지 않은 것은?',
+    opts:['2차 적응군에 속하며 애벌레 시기만 수중 생활을 한다.','배 옆면에 기관아가미가 7~8쌍 존재한다.','애벌레 시기는 약 2~3년으로 비교적 길다.','물속 바위 표면에 단단한 번데기방을 만들어 부화한다.'],
+    answer:3, hint:'2차 적응군이므로 번데기 단계를 어디서 보낼지 유추해 보세요.',
+    exp:'뱀잠자리는 번데기가 되기 위해 땅 위로 올라와 <strong>수변부 흙 속</strong>에 번데기방을 만듭니다. 물속에서 번데기가 되지 않습니다. 애벌레 기간 2~3년은 정확합니다.' },
+
+  { type:'obj', tag:'🦟 파리목 수서곤충', num:'14번',
+    q:'파리목 수서곤충에 대한 설명으로 옳은 것은?',
+    opts:['유충(구더기) 시기에 수서생활을 하며, 대표적으로 각다귀류와 꽃등에가 있다.','꽃등에는 벌과 완벽히 똑같이 생겨 외형으로 절대 구별할 수 없다.','파리목 수서곤충은 전 분류군이 물에 사는 1차 적응군이다.','깔따구 유충은 청정 지역인 1급수의 대표적인 지표종이다.'],
+    answer:0, hint:'파리목 유충의 일반적 명칭과 현장에서 언급된 대표 종을 조합해 보세요.',
+    exp:'파리목 유충은 <strong>구더기</strong>라 불리며 각다귀·꽃등에 유충이 물속·습지의 대표종입니다. 꽃등에는 벌을 닮았으나 <strong>더듬이가 짧아</strong> 구별됩니다. 파리목은 <strong>2차 적응군</strong>이며 깔따구 유충은 <strong>오염 지표종</strong>입니다.' },
+
+  { type:'obj', tag:'🐸 양서류 — 다리 발달', num:'15번',
+    q:'우리나라 양서류의 생태 및 형태적 특징 중 옳은 것은?',
+    opts:['개구리는 물속에서 기어 다녀야 하므로 앞다리가 먼저 발달한다.','도롱뇽은 물속을 헤엄치고 기어 다녀야 하므로 앞다리가 먼저 발달한다.','참개구리·두꺼비·맹꽁이 등 모든 개구리과는 울음소리가 동일하다.','양서류의 평균 수명은 약 1~2년으로 매우 짧은 편이다.'],
+    answer:1, hint:'꼬리가 있는 도롱뇽과 꼬리가 없어지는 개구리의 다리 발생 순서를 비교해 보세요.',
+    exp:'<strong>도롱뇽</strong>은 기어 다니는 습성으로 <strong>앞다리</strong>가, <strong>개구리</strong>는 뛰어야 하므로 <strong>뒷다리</strong>가 먼저 발달합니다. 참개구리만 "개굴개굴"이 기준이며 종마다 소리가 다릅니다. 양서류 평균 수명은 <strong>9~10년</strong>으로 긴 편입니다.' },
+
+  { type:'obj', tag:'🦎 꼬리치레도롱뇽', num:'16번',
+    q:'사패산 터널 공사 반대 운동의 주역이며, 피부호흡에 전적으로 의존하여 기후변화에 매우 취약한 양서류는?',
+    opts:['무당개구리','계곡산개구리','꼬리치레도롱뇽','맹꽁이'],
+    answer:2, hint:'일반 도롱뇽과 달리 발톱 끝이 검고 얼굴이 직사각형인 청정 계곡의 대표 생물입니다.',
+    exp:'<strong>꼬리치레도롱뇽</strong>은 사패산 터널 공사 반대 운동의 주역이며, <strong>폐가 없어</strong> 전적으로 피부호흡에 의존하는 기후변화 취약종입니다.' },
+
+  { type:'obj', tag:'🔴 무당개구리', num:'17번',
+    q:'무당개구리에 대한 설명으로 올바르지 않은 것은?',
+    opts:['등면은 주변 환경과 비슷한 보호색을 띤다.','배면은 포식자에게 경고를 주는 빨간색 경계색을 띤다.','강원도 지역에서는 배의 색상 때문에 고추개구리라고도 불린다.','자극을 받으면 포식자를 공격하기 위해 날카로운 이빨로 물어뜯는다.'],
+    answer:3, hint:'무당개구리는 위협을 느꼈을 때 몸을 뒤집는 특이한 행동을 합니다.',
+    exp:'무당개구리는 자극을 받으면 <strong>몸을 뒤집어 빨간 배를 보여주며</strong> 포식자를 억제하고 <strong>피부 독</strong>으로 방어합니다. 이빨로 물어뜯는 공격 행동은 하지 않습니다.' },
+
+  { type:'obj', tag:'🪱 연가시 — 기생 유형', num:'18번',
+    q:'연가시처럼 숙주 안에서 성장한 후 탈출할 때 숙주를 사망하게 만드는 기생의 유형은?',
+    opts:['성장기생','정지기생','공생기생','외부기생'],
+    answer:0, hint:'숙주의 몸 안에서 자라나며 결국 세포나 기관을 파괴하고 나오는 기생 유형입니다.',
+    exp:'숙주 체내에서 자라다가 빠져나올 때 숙주를 죽이는 형태를 <strong>성장기생</strong>이라 하며 연가시·맵시벌이 해당됩니다. <strong>정지기생</strong>은 숙주를 즉시 죽이는 균류·바이러스 등입니다.' },
+
+  { type:'obj', tag:'🦐 옆새우', num:'19번',
+    q:'옆새우에 대한 설명 중 옳은 것은?',
+    opts:['이름 그대로 절지동물문 갑각류이며 실제 새우의 일종이다.','다리가 10개여서 새우와 다리 수가 동일하다.','다리가 14개이며, 몸이 좌우로 납작해 옆으로 기어 다닌다.','오염된 고인 물 환경(4급수)에서 주로 대량 발생한다.'],
+    answer:2, hint:"'옆'새우라는 이름이 붙은 이유를 몸의 형태와 이동 방식으로 연상해 보세요.",
+    exp:'<strong>옆새우</strong>는 다리가 <strong>14개</strong>(새우는 10개)이며 <strong>옆으로 누워서</strong> 기어 다니는 절지동물문 갑각류입니다. 청정 수질의 <strong>1급수 지표종</strong>입니다.' },
+
+  { type:'obj', tag:'📊 수질 등급 지표종', num:'20번',
+    q:'수질 등급별 대표 지표종의 연결이 잘못된 것은?',
+    opts:['1급수 — 강도래류, 날도래류','1급수 — 꼬리치레도롱뇽, 가재','1급수 — 등빨간소금쟁이, 하루살이류','오염 지표 — 산수콩알물방개, 실지렁이'],
+    answer:3, hint:'오염된 지역을 나타내는 두 종이 맞게 짝지어진 것인지 각각의 서식 환경을 확인해 보세요.',
+    exp:'실지렁이는 오염 지표종이 맞지만, <strong>산수콩알물방개</strong>는 계곡성 <strong>희귀 청정종</strong>입니다. 실제 오염 지표종은 <strong>깔따구 유충</strong>과 <strong>실지렁이</strong>입니다.' },
+
+  { type:'subj', tag:'✍️ 주관식', num:'21번',
+    q:'수서곤충 중 날개에 비늘가루가 없고 털이 있으며, 유충 시절에 주변의 나뭇가지나 모래알을 이용해 다양한 형태의 「집」을 짓고 사는 곤충 목(目)의 이름은?',
+    hint:'성충은 냇가나 계곡 주변에서 활동하며 쉴 때 날개를 지붕 모양으로 접습니다.',
+    answer:'날도래목', kw:['날도래'],
+    exp:'나방과 유사하나 날개에 털이 밀생하고 유충이 나뭇잎·모래 등으로 집을 짓는 것은 <strong>날도래목</strong>의 대표적 특징입니다.' },
+
+  { type:'subj', tag:'✍️ 주관식', num:'22번',
+    q:'물속에 반잠수하여 날도래 유충을 잡아 바위에 패대기쳐 껍질을 제거하고 먹는, 날도래의 전문 포식자 새의 이름은?',
+    hint:'까마귀처럼 검은 빛을 띠며 물가 바위에서 위아래로 몸을 들썩이는 새입니다.',
+    answer:'물까마귀', kw:['물까마귀'],
+    exp:'<strong>물까마귀</strong>는 유수생태계에서 반잠수하여 날도래(특히 줄날도래 등)를 전문적으로 사냥하는 계곡 생태계의 주요 조류입니다.' },
+
+  { type:'subj', tag:'✍️ 주관식', num:'23번',
+    q:'연가시는 숙주를 물가로 유도하기 위해 숙주의 어느 시스템(기관계)을 자극하여 타는 듯한 갈증을 느끼게 합니까?',
+    hint:'동물의 행동·감각·인지를 담당하고 조절하는 체내 신호 전달계입니다.',
+    answer:'신경계', kw:['신경'],
+    exp:'연가시는 숙주(사마귀 등)의 <strong>신경계(갈증 신경)</strong>를 자극·조종하여 스스로 물가로 찾아가 뛰어들게 유도합니다.' },
+
+  { type:'subj', tag:'✍️ 주관식', num:'24번',
+    q:"순우리말로 '작다'라는 뜻을 나타내며 곤충이나 동물 이름 앞에 자주 붙는 접두어는? (예: ○측범잠자리)",
+    hint:"'쇠백로', '쇠유리새' 할 때 붙는 접두어와 같습니다.",
+    answer:'쇠', kw:['쇠'],
+    exp:"생물 명칭 앞에 <strong>'쇠'</strong>가 붙으면 크기가 작다는 것을 의미합니다. 현장 수업 예시: <strong>쇠측범잠자리</strong>." },
+
+  { type:'subj', tag:'✍️ 주관식', num:'25번',
+    q:"연가시의 암수를 구별할 때, 몸의 어느 부분이 '갈라져 있으면' 암컷으로 판정합니까?",
+    hint:'길쭉한 철사 모양 몸통의 맨 마지막 말단 부위를 뜻하는 단어입니다.',
+    answer:'끝(꼬리, 후단부)', kw:['끝','꼬리','후단'],
+    exp:"연가시는 몸의 <strong>'끝(후단부)'</strong> 모양으로 암수를 구별하며, 끝부분이 <strong>갈라져 있으면 암컷</strong>입니다." }
+];
+
+let cur = 0, ok = 0, ng = 0;
+
+function upd() {
+  const done = cur;
+  const pct = Math.round(done / Q.length * 100);
+  document.getElementById('progText').textContent = '문제 ' + Math.min(cur + 1, Q.length) + ' / ' + Q.length;
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('tc').textContent = done;
+  document.getElementById('oc').textContent = ok;
+  document.getElementById('nc').textContent = ng;
+}
+
+function render() {
+  upd();
+  if (cur >= Q.length) { showResult(); return; }
+  const q = Q[cur];
+  const area = document.getElementById('area');
+  area.innerHTML = '';
+
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+
+  const typeL = q.type === 'obj' ? '객관식' : '주관식';
+  const typeC = q.type === 'obj' ? 'type-obj' : 'type-sub';
+
+  card.innerHTML = `
+    <div class="card-head">
+      <span class="card-tag">${q.tag}</span>
+      <div class="card-badges">
+        <span class="num-badge">${q.num}</span>
+        <span class="type-badge ${typeC}">${typeL}</span>
+      </div>
+    </div>
+    <div class="hint-area">
+      <button class="hint-toggle" onclick="toggleHint(this)">🌿 힌트 보기</button>
+      <div class="hint-content">${q.hint}</div>
+    </div>
+    <div class="question-body">
+      <p class="question-text">${q.q}</p>
+      ${q.type === 'obj' ? buildOpts(q) : buildSubj()}
+    </div>`;
+
+  area.appendChild(card);
+
+  if (q.type === 'obj') {
+    card.querySelectorAll('.opt').forEach((btn, i) => {
+      btn.addEventListener('click', () => pickObj(q, i, card));
+    });
+  } else {
+    const inp = card.querySelector('.subj-inp');
+    const btn = card.querySelector('.subj-btn');
+    const submit = () => {
+      const v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      inp.disabled = true; btn.disabled = true;
+      const isOk = q.kw.some(k => v.includes(k));
+      if (isOk) ok++; else ng++;
+      inp.style.borderColor = isOk ? 'var(--moss)' : 'var(--red)';
+      inp.style.background = isOk ? 'rgba(61,107,66,0.07)' : 'rgba(192,57,43,0.06)';
+      showExp(card, q, isOk, '정답: ' + q.answer);
+    };
+    btn.addEventListener('click', submit);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  }
+}
+
+function buildOpts(q) {
+  const lb = ['①', '②', '③', '④'];
+  return '<div class="options-list">' +
+    q.opts.map((t, i) =>
+      `<button class="opt"><span class="opt-mark">${lb[i]}</span><span>${t}</span></button>`
+    ).join('') + '</div>';
+}
+
+function buildSubj() {
+  return `<div>
+    <input class="subj-inp" type="text" placeholder="정답을 입력하세요...">
+    <button class="subj-btn">정답 확인</button>
+  </div>`;
+}
+
+function pickObj(q, chosen, card) {
+  card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  const isOk = chosen === q.answer;
+  if (isOk) ok++; else ng++;
+  card.querySelectorAll('.opt').forEach((b, i) => {
+    if (i === q.answer) b.classList.add('correct');
+    else if (i === chosen && !isOk) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const lb = ['①', '②', '③', '④'];
+  showExp(card, q, isOk, '정답: ' + lb[q.answer] + ' ' + q.opts[q.answer]);
+}
+
+function showExp(card, q, isOk, ansLabel) {
+  upd();
+  const body = card.querySelector('.question-body');
+  const exp = document.createElement('div');
+  exp.className = 'explanation';
+  const badge = isOk
+    ? '<span class="result-tag tag-ok">✓ 정답!</span>'
+    : '<span class="result-tag tag-ng">✗ 오답</span>';
+  exp.innerHTML = `
+    <div class="exp-top">${badge}<span class="ans-show">📌 ${ansLabel}</span></div>
+    <p class="exp-text">${q.exp}</p>`;
+  body.appendChild(exp);
+
+  const nb = document.createElement('button');
+  nb.className = 'next-btn';
+  nb.textContent = cur < Q.length - 1 ? '다음 문제 →' : '결과 보기 →';
+  nb.onclick = () => { cur++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  body.appendChild(nb);
+  exp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function toggleHint(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle('open');
+  btn.textContent = box.classList.contains('open') ? '🌿 힌트 숨기기' : '🌿 힌트 보기';
+}
+
+function showResult() {
+  const pct = Math.round(ok / Q.length * 100);
+  let grade, deco, gcl, comment;
+  if (pct >= 96) { grade='S+'; deco='🏆'; gcl='gr-s'; comment='완벽합니다! 숲해설사 시험 당일에도 이 실력이라면 문제없어요. 수서생태 전문가 수준입니다!'; }
+  else if (pct >= 84) { grade='A'; deco='🌿'; gcl='gr-a'; comment='매우 훌륭합니다! 핵심 개념을 잘 파악하고 있어요. 오답 문항만 다시 복습하면 완벽할 거예요.'; }
+  else if (pct >= 68) { grade='B'; deco='💧'; gcl='gr-b'; comment='좋은 성적입니다! 기본기는 갖췄어요. 분류군별 특징과 지표종을 좀 더 공부해 보세요.'; }
+  else if (pct >= 52) { grade='C'; deco='🐛'; gcl='gr-c'; comment='조금 더 노력이 필요해요. 하루살이·잠자리·날도래 등 주요 목(目)의 특징을 집중 복습해 보세요.'; }
+  else { grade='D'; deco='📖'; gcl='gr-d'; comment='다시 한번 도전해 봐요! 수서곤충의 기본 개념부터 차근차근 정리하면 분명 좋아질 거예요.'; }
+
+  document.getElementById('progText').textContent = '완료!';
+  document.getElementById('progPct').textContent = '100%';
+  document.getElementById('progFill').style.width = '100%';
+  document.getElementById('tc').textContent = Q.length;
+  document.getElementById('oc').textContent = ok;
+  document.getElementById('nc').textContent = ng;
+
+  const area = document.getElementById('area');
+  area.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'result-card';
+  card.innerHTML = `
+    <span class="result-deco">${deco}</span>
+    <h2 class="result-title">퀴즈 완료!</h2>
+    <span class="result-score">${pct}점</span>
+    <p class="result-count">${ok}문항 정답 / ${Q.length}문항 중</p>
+    <span class="grade-wrap ${gcl}">등급 ${grade}</span>
+    <p class="result-comment">${comment}</p>
+    <div class="result-grid">
+      <div class="rg-item"><div class="rg-label">정답</div><div class="rg-val rv-ok">${ok}</div></div>
+      <div class="rg-item"><div class="rg-label">오답</div><div class="rg-val rv-ng">${ng}</div></div>
+      <div class="rg-item"><div class="rg-label">객관식</div><div class="rg-val rv-tl">20</div></div>
+      <div class="rg-item"><div class="rg-label">주관식</div><div class="rg-val rv-sb">5</div></div>
+    </div>
+    <button class="restart-btn" onclick="restart()">🔄 다시 도전하기</button>`;
+  area.appendChild(card);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  cur = 0; ok = 0; ng = 0;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
